@@ -17,12 +17,15 @@ export default function LoginPage() {
   const onLogin = async () => {
     try {
       setLoading(true);
-      const res = await axios.post("api/users/login", user);
+      const res = await axios.post("/api/users/login", user);
       console.log("Login successful:", res.data);
       toast.success("Login successful");
       router.push(`/profile/${res.data.user}`);
     } catch (error: any) {
-      console.log("Login failed\n" + error.response?.data.error);
+      console.log(
+        "Login failed\n" +
+          (error.response?.data.error ? error.response?.data.error : error),
+      );
       toast.error(error.message || "Login failed, please try again...");
     } finally {
       setLoading(false);

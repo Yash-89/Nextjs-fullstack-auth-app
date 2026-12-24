@@ -18,12 +18,15 @@ export default function SignupPage() {
   const onSignup = async () => {
     try {
         setLoading(true);
-        const res = await axios.post("api/users/signup", user);
+        const res = await axios.post("/api/users/signup", user);
         console.log("Signup successful:", res.data);
         toast.success("Signup Successful! Redirecting to Login...");
         router.push("/login");
     } catch (error: any) {
-        console.log("Signup failed\n" + error.response?.data.error);
+        console.log(
+          "Signup failed\n" +
+            (error.response?.data.error ? error.response?.data.error : error),
+        );
         toast.error(error.message || "Signup failed, please try again...");
     } finally {
         setLoading(false);
