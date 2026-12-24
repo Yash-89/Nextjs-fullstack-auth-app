@@ -38,6 +38,7 @@ export async function POST(req: NextRequest) {
         const res =  NextResponse.json({
             message: "Login successful",
             success: true,
+            user: user.username
         });
         res.cookies.set("token", token, {
             httpOnly: true,
