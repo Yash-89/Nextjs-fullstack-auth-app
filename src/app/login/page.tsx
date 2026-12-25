@@ -20,7 +20,7 @@ export default function LoginPage() {
       const res = await axios.post("/api/users/login", user);
       console.log("Login successful:", res.data);
       toast.success("Login successful");
-      router.push(`/profile/${res.data.user}`);
+      router.push(`/profile`);
     } catch (error: any) {
       console.log(
         "Login failed\n" +

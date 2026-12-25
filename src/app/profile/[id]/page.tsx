@@ -40,7 +40,6 @@
 
 import { Suspense } from "react";
 import ProfileBadge from "./ProfileBadge";
-import LogoutButton from "./LogoutButton";
 
 export default function UserProfilePage({ params }: any) {
   return (
@@ -59,7 +58,6 @@ export default function UserProfilePage({ params }: any) {
           <ProfileBadge params={params} />
         </Suspense>
       </p>
-      <LogoutButton />
     </div>
   );
 }
