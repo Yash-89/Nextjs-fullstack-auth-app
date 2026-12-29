@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import toast from "react-hot-toast";
+import notifyAuthChange from "@/helpers/notifyAuthChange";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -20,17 +21,25 @@ export default function LoginPage() {
       const res = await axios.post("/api/users/login", user);
       console.log("Login successful:", res.data);
       toast.success("Login successful");
-      router.push(`/profile`);
+      notifyAuthChange("login");
+      router.replace(`/profile`);
     } catch (error: any) {
       console.log(
         "Login failed\n" +
           (error.response?.data.error ? error.response?.data.error : error),
       );
-      toast.error(error.message || "Login failed, please try again...");
+      toast.error(error.response?.data?.error || error.message || "Login failed, please try again...");
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    setUser({
+      email: "",
+      password: "",
+    });
+  }, []);
 
   useEffect(() => {
     if (user.email.length > 0 && user.password.length > 0) {
@@ -68,6 +77,7 @@ export default function LoginPage() {
       >
         {buttonDisabled ? "No Login" : "Login"}
       </button>
+      <Link href="/forgotPassword">Forgot Password?</Link>
       <Link href="/signup">Don't have an account? Signup</Link>
     </div>
   );

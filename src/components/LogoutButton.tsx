@@ -2,6 +2,7 @@
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import notifyAuthChange from "@/helpers/notifyAuthChange";
 
 export default function LogoutButton() {
   const router = useRouter();
@@ -10,7 +11,8 @@ export default function LogoutButton() {
     try {
       await axios.get("/api/users/logout");
       toast.success("Logout successful");
-      router.push("/login");
+      notifyAuthChange("logout");
+      router.replace("/login");
     } catch (error: any) {
       console.log(
         "Logout failed\n" +
