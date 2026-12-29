@@ -20,7 +20,6 @@ export default function verifyEmailPage() {
     }
 
     useEffect(() => {
-        console.log(window.location.search.split("="));
         const urlToken = window.location.search.split("=")[1];
         setToken(urlToken || "");
     }, []);
