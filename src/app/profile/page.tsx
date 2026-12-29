@@ -1,16 +1,25 @@
 "use client"
 import { useState } from "react";
 import LogoutButton from "@/components/LogoutButton";
+import { useRouter } from "next/navigation";
 import axios from "axios";
 import Link from "next/link";
+import toast from "react-hot-toast";
 
 export default function ProfilePage() {
+  const router = useRouter();
   const [data, setData] = useState(null);
 
   const getUserDetails = async () => {
-    const res = await axios.get("/api/users/user");
-    console.log(res.data);
-    setData(res.data.user._id);
+    try {
+      const res = await axios.get("/api/users/user");
+      setData(res.data.user._id); 
+    } catch (error: any) {
+      setData(null);
+      if (error.response?.status == 401) toast.error(error.response.data.message);
+      else toast.error(error.response?.data?.error || error.message || "Something went wrong...");
+      router.replace("/login");
+    }
   }
 
   return (
@@ -18,7 +27,7 @@ export default function ProfilePage() {
       <h1>Profile</h1>
       <hr />
       <p>Profile Page</p>
-      <h2 className="p-2 rounded text-black bg-green-200">{!data ? "Nothing" : 
+      <h2 className="p-2 rounded text-black bg-green-200">{!data ? "No user data" : 
         <Link href={`/profile/${data}`}>
           View Profile
         </Link>}
