@@ -9,7 +9,7 @@ export default function LogoutButton() {
 
   const logout = async () => {
     try {
-      await axios.get("/api/users/logout");
+      await axios.post("/api/users/logout");
       toast.success("Logout successful");
       notifyAuthChange("logout");
       router.replace("/login");

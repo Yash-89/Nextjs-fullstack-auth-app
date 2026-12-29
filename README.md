@@ -73,7 +73,7 @@ Full-stack authentication app built with **Next.js 16 (App Router)**, **TypeScri
 ### API Endpoints
 - `POST /api/users/signup` — Create user and send verification email
 - `POST /api/users/login` — Verify credentials and set `token` cookie
-- `GET /api/users/logout` — Clear `token` cookie
+- `POST /api/users/logout` — Clear `token` cookie
 - `GET /api/users/user` — Get current authenticated user from `token`
 - `POST /api/users/verifyEmail` — Validate email verification token
 - `POST /api/users/forgotPassword` — Send password reset email
