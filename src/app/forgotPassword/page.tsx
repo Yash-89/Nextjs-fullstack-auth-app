@@ -11,8 +11,10 @@ export default function forgotPasswordPage() {
             const res = await axios.post("/api/users/forgotPassword", { email });
             if (res.status == 404)
                 toast.error(res.data.message || "That email is not registered");    
-            else
+            else {
                 toast.success(res.data.message || "Password reset email sent successfully");
+                setEmail("");
+            }
         } catch (error: any) {
             toast.error(error.message || "Something went wrong...");
         }

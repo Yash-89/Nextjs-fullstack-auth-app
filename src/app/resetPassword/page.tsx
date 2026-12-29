@@ -1,9 +1,11 @@
 "use client";
 import axios from "axios";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 export default function resetPasswordPage() {
+    const router = useRouter();
     const [pass, setPass] = useState("");
     const [confirmPass, setConfirmPass] = useState("");
     const [token, setToken] = useState("");
@@ -13,10 +15,11 @@ export default function resetPasswordPage() {
     const resetPassword = async () => {
         try {
             const res = await axios.post("/api/users/resetPassword", { token, password: pass });
-            if (res.status == 200)
+            if (res.status == 200) {
                 toast.success(res.data.message || "Password reset successful");
-            else
-                toast.error(res.data.message || "Password reset failed");            
+                router.replace("/login");
+            } else
+                toast.error(res.data.message || "Password reset failed");
         } catch (error: any) {
             toast.error(error.message || "Something went wrong...");
         }
