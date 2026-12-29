@@ -22,8 +22,8 @@ export const sendEmail = async ({ email, emailType, userId }: any) => {
       host: "sandbox.smtp.mailtrap.io",
       port: 2525,
       auth: {
-        user: process.env.MAILTRAP_USER,
-        pass: process.env.MAILTRAP_PASS,
+        user: process.env.MAIL_USER,
+        pass: process.env.MAIL_PASS,
       },
     });
 
@@ -35,7 +35,7 @@ export const sendEmail = async ({ email, emailType, userId }: any) => {
     //   port: 587,
     //   auth: {
     //     user: "api",
-    //     pass: process.env.MAILTRAP_API_TOKEN,
+    //     pass: process.env.MAIL_API_TOKEN,
     //   },
     // });
 
