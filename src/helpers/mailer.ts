@@ -22,10 +22,22 @@ export const sendEmail = async ({ email, emailType, userId }: any) => {
       host: "sandbox.smtp.mailtrap.io",
       port: 2525,
       auth: {
-        user: "7e1193a74b0a1a",
-        pass: "7ca716c4d1d2d8",
+        user: process.env.USER,
+        pass: process.env.PASS,
       },
     });
+
+    /*
+      For live email sending, you can use the following configuration:
+    */
+    // var transport = nodemailer.createTransport({
+    //   host: "live.smtp.mailtrap.io",
+    //   port: 587,
+    //   auth: {
+    //     user: "api",
+    //     pass: process.env.MAILTRAP_API_TOKEN,
+    //   },
+    // });
 
     const mailResponse = transport.sendMail(
       {
