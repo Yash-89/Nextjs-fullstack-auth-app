@@ -2,7 +2,8 @@ import { type NextRequest, NextResponse } from "next/server";
 
 export function middleware(req: NextRequest) {
     const path = req.nextUrl.pathname;
-    const isPublicPath = path === "/login" || path === "/signup" || path === "/verifyEmail";
+    const publicPaths = ["/login", "/signup", "/verifyEmail", "/forgotPassword", "/resetPassword"];
+    const isPublicPath = publicPaths.includes(path);
 
     const token = req.cookies.get("token")?.value || "";
 
@@ -21,6 +22,8 @@ export const config = {
         "/profile",
         "/login",
         "/signup",
-        "/verifyEmail"
+        "/verifyEmail",
+        "/forgotPassword",
+        "/resetPassword"
     ]
 }

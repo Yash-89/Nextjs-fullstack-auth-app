@@ -34,12 +34,12 @@ export const sendEmail = async ({ email, emailType, userId }: any) => {
         subject:
           emailType === "VERIFY" ? "Verify your email" : "Reset your password",
         html: `<p>
-            Click <a href="${process.env.DOMAIN}/verifyemail?token=${hashedToken}">
+            Click <a href="${process.env.DOMAIN}/${emailType === "VERIFY" ? "verifyEmail" : "resetPassword"}?token=${hashedToken}">
                 here
             </a> to ${emailType === "VERIFY" ? "verify your email" : "reset your password"}
             or copy and paste the link below in your browser:
             <br />
-            ${process.env.DOMAIN}/verifyEmail?token=${hashedToken}
+            ${process.env.DOMAIN}/${emailType === "VERIFY" ? "verifyEmail" : "resetPassword"}?token=${hashedToken}
         </p>`,
       },
       (error, info) => {
