@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
         const user = await User.findOne({ email })
 
         if (user) {
-            return NextResponse.json({ error: "User already exists" }, { status: 400 });
+            return NextResponse.json({ error: "User already exists" }, { status: 409 });
         }
 
         // hash password
