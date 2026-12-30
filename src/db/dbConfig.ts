@@ -1,12 +1,18 @@
 import mongoose from "mongoose";
 
-let connectionPromise: Promise<typeof mongoose> | null = null;
+declare global {
+  var mongooseConnectionPromise: Promise<typeof mongoose> | undefined;
+}
+
 const connection = mongoose.connection;
 
 export async function connect() {
   if (connection.readyState === 1) return;
 
-  if (!connectionPromise) {
+  const uri = process.env.MONGO_URI;
+  if (!uri) throw new Error("MONGO_URI is not configured");
+
+  if (!globalThis.mongooseConnectionPromise) {
     connection.once("connected", () => {
       console.log("Connected to MongoDB successfully!");
     });
@@ -14,14 +20,14 @@ export async function connect() {
       console.error("MongoDB connection error:", err);
     });
 
-    connectionPromise = mongoose.connect(process.env.MONGO_URI!);
+    globalThis.mongooseConnectionPromise = mongoose.connect(uri);
   }
 
   try {
-    await connectionPromise;
+    await globalThis.mongooseConnectionPromise;
   } catch (error) {
-    connectionPromise = null;
-    console.error("Something went wrong while connecting to MongoDB\n" + error);
+    globalThis.mongooseConnectionPromise = undefined;
+    console.error("Something went wrong while connecting to MongoDB:", error);
     throw error;
   }
 }
