@@ -3,14 +3,17 @@ import { NextRequest, NextResponse } from "next/server";
 import User from "@/models/userModel";
 import { connect } from "@/db/dbConfig";
 
-connect();
-
 export async function GET(req: NextRequest) {
-    try {
-        const userId = await getDataFromToken(req);
-        if (!userId)
-            return NextResponse.json({ error: "Unauthorized session, login again" }, { status: 401 });
+    const userId = getDataFromToken(req);
+    if (!userId) {
+        const res = NextResponse.json({ error: "Unauthorized session, login again" }, { status: 401 });
+        res.cookies.delete("token");
+        return res;
+    }
 
+    try {
+        await connect();
+        
         const user = await User.findById(userId).select("-password -isAdmin");
         if (!user) {
           const res = NextResponse.json(
