@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import toast from "react-hot-toast";
 import notifyAuthChange from "@/helpers/notifyAuthChange";
+import errorToastHandler from "@/helpers/errorToastHandler";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -24,11 +25,7 @@ export default function LoginPage() {
       notifyAuthChange("login");
       router.replace(`/profile`);
     } catch (error: any) {
-      console.log(
-        "Login failed\n" +
-          (error.response?.data.error ? error.response?.data.error : error),
-      );
-      toast.error(error.response?.data?.error || error.message || "Login failed, please try again...");
+      errorToastHandler(error);
     } finally {
       setLoading(false);
     }

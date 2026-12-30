@@ -2,6 +2,7 @@
 import axios from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import errorToastHandler from "@/helpers/errorToastHandler";
 
 export default function forgotPasswordPage() {
     const [email, setEmail] = useState("");
@@ -9,14 +10,10 @@ export default function forgotPasswordPage() {
     const handleSubmit = async () => {
         try {
             const res = await axios.post("/api/users/forgotPassword", { email });
-            if (res.status == 404)
-                toast.error(res.data.message || "That email is not registered");    
-            else {
-                toast.success(res.data.message || "Password reset email sent successfully");
-                setEmail("");
-            }
+            toast.success(res.data.message || "Password reset email sent successfully");
+            setEmail("");
         } catch (error: any) {
-            toast.error(error.message || "Something went wrong...");
+            errorToastHandler(error);
         }
     }
 
