@@ -12,10 +12,16 @@ export async function POST(req: NextRequest) {
         const { username, email, password } = reqBody;
 
         // check if user already exists
-        const user = await User.findOne({ email })
+        const user = await User.findOne({
+            $or: [{ email }, { username }]
+        }).lean();
 
         if (user) {
-            return NextResponse.json({ error: "User already exists" }, { status: 409 });
+            const error =
+                user.email === email
+                ? "Email already registered"
+                : "Username is already taken";
+            return NextResponse.json({ error }, { status: 409 });
         }
 
         // hash password
