@@ -8,7 +8,6 @@ export async function POST(req: NextRequest) {
     try {
         const reqBody = await req.json();
         const { token } = reqBody;
-        console.log(token);
 
         const user = await User.findOne({
             verifyToken: token,
@@ -16,8 +15,7 @@ export async function POST(req: NextRequest) {
         });
 
         if(!user)
-            return NextResponse.json({ message: "Invalid or expired token" }, { status: 400 });
-        console.log(user);
+            return NextResponse.json({ error: "Invalid or expired token" }, { status: 400 });
 
         user.isVerified = true;
         user.verifyToken = undefined;
@@ -29,6 +27,7 @@ export async function POST(req: NextRequest) {
             success: true,
         });
     } catch (error: any) {
-        return NextResponse.json({ message: error.message }, { status: 500 });
+        console.error(error);
+        return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }

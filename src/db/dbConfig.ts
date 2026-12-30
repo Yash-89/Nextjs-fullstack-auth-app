@@ -1,21 +1,27 @@
 import mongoose from "mongoose";
 
+let connectionPromise: Promise<typeof mongoose> | null = null;
+const connection = mongoose.connection;
+
 export async function connect() {
-    try {
-        mongoose.connect(process.env.MONGO_URI!);
-        const connection = mongoose.connection;
+  if (connection.readyState === 1) return;
 
-        connection.on('connection', () => {
-            console.log("MongoDB connected successfully!");
-        })
+  if (!connectionPromise) {
+    connection.once("connected", () => {
+      console.log("Connected to MongoDB successfully!");
+    });
+    connection.once("error", (err) => {
+      console.error("MongoDB connection error:", err);
+    });
 
-        connection.on('error', (err) => {
-            console.log("MongoDB connection error. Please make sure MongoDB is running. " + err);
-            process.exit();
-        })
-        
-    } catch (error) {
-        console.log("Something went wrong!");
-        console.log(error);
-    }
+    connectionPromise = mongoose.connect(process.env.MONGO_URI!);
+  }
+
+  try {
+    await connectionPromise;
+  } catch (error) {
+    connectionPromise = null;
+    console.error("Something went wrong while connecting to MongoDB\n" + error);
+    throw error;
+  }
 }

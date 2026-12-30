@@ -10,13 +10,12 @@ export async function POST(req: NextRequest) {
     try {
         const reqBody = await req.json();
         const { username, email, password } = reqBody;
-        console.log(reqBody);
 
         // check if user already exists
         const user = await User.findOne({ email })
 
         if (user) {
-            return NextResponse.json({ error: "User already exists" }, { status: 400 });
+            return NextResponse.json({ error: "User already exists" }, { status: 409 });
         }
 
         // hash password
@@ -40,6 +39,7 @@ export async function POST(req: NextRequest) {
         }, { status: 201 });
 
     } catch (error: any) {
+        console.error(error);
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }

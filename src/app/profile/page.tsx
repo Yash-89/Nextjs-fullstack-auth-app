@@ -4,7 +4,7 @@ import LogoutButton from "@/components/LogoutButton";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import Link from "next/link";
-import toast from "react-hot-toast";
+import errorToastHandler from "@/helpers/errorToastHandler";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -16,8 +16,7 @@ export default function ProfilePage() {
       setData(res.data.user._id); 
     } catch (error: any) {
       setData(null);
-      if (error.response?.status == 401) toast.error(error.response.data.message);
-      else toast.error(error.response?.data?.error || error.message || "Something went wrong...");
+      errorToastHandler(error);
       router.replace("/login");
     }
   }
