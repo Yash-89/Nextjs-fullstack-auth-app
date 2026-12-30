@@ -27,6 +27,7 @@ export async function GET(req: NextRequest) {
             user,
         });
     } catch (error: any) {
+        console.error(error);
         const res = NextResponse.json({ error: error.message }, { status: 500 });
         res.cookies.delete("token");
         return res;

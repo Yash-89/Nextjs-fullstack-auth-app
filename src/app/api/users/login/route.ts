@@ -10,18 +10,17 @@ export async function POST(req: NextRequest) {
     try {
         const reqBody = await req.json();
         const { email, password } = reqBody;
-        console.log(reqBody);
 
         // check if user exists
         const user = await User.findOne({email});
         if (!user) {
-            return NextResponse.json({ error: "User does not exist" }, { status: 400 });
+            return NextResponse.json({ error: "User does not exist" }, { status: 401 });
         }
 
         // check if password is correct
         const isPasswordCorrect = await bcryptjs.compare(password, user.password);
         if (!isPasswordCorrect) {
-            return NextResponse.json({ error: "Invalid password" }, { status: 400 });
+            return NextResponse.json({ error: "Invalid password" }, { status: 401 });
         }
 
         // create token data
@@ -46,6 +45,7 @@ export async function POST(req: NextRequest) {
 
         return res;
     } catch (error: any) {
+        console.error(error);
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }
