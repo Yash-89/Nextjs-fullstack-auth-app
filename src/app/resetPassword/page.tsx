@@ -14,7 +14,7 @@ export default function resetPasswordPage() {
 
     const resetPassword = async () => {
         try {
-            const res = await axios.post("/api/users/resetPassword", { token, password: pass });
+            const res = await axios.post("/api/auth/resetPassword", { token, password: pass });
             if (res.status == 200) {
                 toast.success(res.data.message || "Password reset successful");
                 router.replace("/login");

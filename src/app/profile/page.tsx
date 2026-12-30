@@ -12,7 +12,7 @@ export default function ProfilePage() {
 
   const getUserDetails = async () => {
     try {
-      const res = await axios.get("/api/users/user");
+      const res = await axios.get("/api/auth/user");
       setData(res.data.user._id); 
     } catch (error: any) {
       setData(null);

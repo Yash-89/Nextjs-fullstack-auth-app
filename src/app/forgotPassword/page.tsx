@@ -9,7 +9,7 @@ export default function forgotPasswordPage() {
 
     const handleSubmit = async () => {
         try {
-            const res = await axios.post("/api/users/forgotPassword", { email });
+            const res = await axios.post("/api/auth/forgotPassword", { email });
             toast.success(res.data.message || "Password reset email sent successfully");
             setEmail("");
         } catch (error: any) {

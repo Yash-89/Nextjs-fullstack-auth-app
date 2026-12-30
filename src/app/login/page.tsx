@@ -19,7 +19,7 @@ export default function LoginPage() {
   const onLogin = async () => {
     try {
       setLoading(true);
-      const res = await axios.post("/api/users/login", user);
+      const res = await axios.post("/api/auth/login", user);
       console.log("Login successful:", res.data);
       toast.success("Login successful");
       notifyAuthChange("login");

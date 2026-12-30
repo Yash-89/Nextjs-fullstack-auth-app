@@ -3,22 +3,19 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import notifyAuthChange from "@/helpers/notifyAuthChange";
+import errorToastHandler from "@/helpers/errorToastHandler";
 
 export default function LogoutButton() {
   const router = useRouter();
 
   const logout = async () => {
     try {
-      await axios.post("/api/users/logout");
+      await axios.post("/api/auth/logout");
       toast.success("Logout successful");
       notifyAuthChange("logout");
       router.replace("/login");
     } catch (error: any) {
-      console.log(
-        "Logout failed\n" +
-          (error.response?.data.error ? error.response?.data.error : error),
-      );
-      toast.error(error.message || "Logout failed, please try again...");
+      errorToastHandler(error);
     }
   };
 

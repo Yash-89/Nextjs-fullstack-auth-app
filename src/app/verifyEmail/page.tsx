@@ -2,6 +2,7 @@
 import axios from "axios";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import errorToastHandler from "@/helpers/errorToastHandler";
 
 export default function verifyEmailPage() {
     const [token, setToken] = useState("");
@@ -10,12 +11,12 @@ export default function verifyEmailPage() {
 
     const verifyUserEmail = async () => {
         try {
-            const res = await axios.post("/api/users/verifyEmail", { token });
+            await axios.post("/api/auth/verifyEmail", { token });
             setVerified(true);
-
         } catch (error: any) {
             setError(true);
-            console.log(error.response.data)
+            errorToastHandler(error);
+            console.log(error.response.data.error || "Something went wrong...");
         }
     }
 

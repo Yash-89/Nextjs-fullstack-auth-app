@@ -1,13 +1,13 @@
 # Auth Next.js
 
-Full-stack authentication app built with **Next.js 16 (App Router)**, **TypeScript**, **MongoDB (Mongoose)**, **JWT (`httpOnly` cookies)**, **Nodemailer**, and **Tailwind CSS v4**.
+Full-stack authentication app built with **Next.js 16 (App Router)**, **TypeScript**, **MongoDB (Mongoose)**, **JWT (`httpOnly` cookies)**, **Brevo**, and **Tailwind CSS v4**.
 
 ## Features
 
-- **Signup & Email Verification:** Registers users with `bcryptjs`-hashed passwords and sends a verification link via Mailtrap SMTP.
+- **Signup & Email Verification:** Registers users with `bcryptjs`-hashed passwords and sends a verification link via Brevo.
 - **Login & Logout:** Authenticates credentials, stores a signed JWT (`1h` expiry) in an `httpOnly` cookie, and clears it on logout.
 - **Forgot & Reset Password:** Sends time-limited password reset tokens via email and updates passwords securely.
-- **Profile Pages:** Fetches authenticated user details (`GET /api/users/user`) and supports dynamic profile routes (`/profile/[id]`) with Suspense streaming.
+- **Profile Pages:** Fetches authenticated user details (`GET /api/auth/user`) and supports dynamic profile routes (`/profile/[id]`) with Suspense streaming.
 - **Route Protection:** Middleware redirects unauthenticated users away from protected routes and redirects logged-in users away from public auth routes.
 - **Cross-Tab Auth Sync:** Uses `BroadcastChannel` (`AuthSync`) to keep open browser tabs synchronized on login and logout.
 
@@ -17,7 +17,7 @@ Full-stack authentication app built with **Next.js 16 (App Router)**, **TypeScri
 - **Styling:** Tailwind CSS v4
 - **Database:** MongoDB + Mongoose
 - **Auth & Security:** `jsonwebtoken`, `bcryptjs`, `httpOnly` cookies
-- **Email & UI Feedback:** `nodemailer` (Mailtrap), `axios`, `react-hot-toast`
+- **Email & UI Feedback:** `@getbrevo/brevo` (Brevo), `axios`, `react-hot-toast`
 
 ## Getting Started
 
@@ -40,8 +40,9 @@ Full-stack authentication app built with **Next.js 16 (App Router)**, **TypeScri
    | `MONGO_URI` | MongoDB connection string |
    | `TOKEN_SECRET` | Secret key used to sign and verify JWTs |
    | `DOMAIN` | Base app URL used in email links (e.g. `http://localhost:3000`) |
-   | `MAIL_USER` | Mailtrap sandbox SMTP username |
-   | `MAIL_PASS` | Mailtrap sandbox SMTP password |
+   | `MAIL_API_TOKEN` | Brevo transactional email API key |
+   | `MAIL_USER` | *(Optional)* SMTP username (Mailtrap/Brevo SMTP fallback) |
+   | `MAIL_PASS` | *(Optional)* SMTP password (Mailtrap/Brevo SMTP fallback) |
 
 3. **Run the development server:**
 
@@ -71,10 +72,10 @@ Full-stack authentication app built with **Next.js 16 (App Router)**, **TypeScri
 - `/profile/[id]` — Dynamic user profile view
 
 ### API Endpoints
-- `POST /api/users/signup` — Create user and send verification email
-- `POST /api/users/login` — Verify credentials and set `token` cookie
-- `POST /api/users/logout` — Clear `token` cookie
-- `GET /api/users/user` — Get current authenticated user from `token`
-- `POST /api/users/verifyEmail` — Validate email verification token
-- `POST /api/users/forgotPassword` — Send password reset email
-- `POST /api/users/resetPassword` — Validate reset token and update password
+- `POST /api/auth/signup` — Create user and send verification email
+- `POST /api/auth/login` — Verify credentials and set `token` cookie
+- `POST /api/auth/logout` — Clear `token` cookie
+- `GET /api/auth/user` — Get current authenticated user from `token`
+- `POST /api/auth/verifyEmail` — Validate email verification token
+- `POST /api/auth/forgotPassword` — Send password reset email
+- `POST /api/auth/resetPassword` — Validate reset token and update password

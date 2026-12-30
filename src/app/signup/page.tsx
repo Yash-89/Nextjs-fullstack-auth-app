@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import toast from "react-hot-toast";
+import errorToastHandler from "@/helpers/errorToastHandler";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -18,16 +19,12 @@ export default function SignupPage() {
   const onSignup = async () => {
     try {
         setLoading(true);
-        const res = await axios.post("/api/users/signup", user);
+        const res = await axios.post("/api/auth/signup", user);
         console.log("Signup successful:", res.data);
         toast.success("Signup Successful! Redirecting to Login...");
         router.push("/login");
     } catch (error: any) {
-        console.log(
-          "Signup failed\n" +
-            (error.response?.data.error ? error.response?.data.error : error),
-        );
-        toast.error(error.message || "Signup failed, please try again...");
+        errorToastHandler(error);
     } finally {
         setLoading(false);
     }
