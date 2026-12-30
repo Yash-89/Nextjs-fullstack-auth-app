@@ -14,13 +14,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const appDescription =
+  "Full-stack Next.js 16 authentication app with JWT sessions, email verification, password reset, and MongoDB — built by Yash Sharma.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.DOMAIN || "http://localhost:3000"),
   title: "Nextjs Auth App",
-  description: "Made by Yash Sharma",
+  description: appDescription,
   openGraph: {
     title: "Nextjs Auth App",
-    description: "Made by Yash Sharma",
+    description: appDescription,
     images: [
       {
         url: "/thumbnail.jpg",
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nextjs Auth App",
-    description: "Made by Yash Sharma",
+    description: appDescription,
     images: ["/thumbnail.jpg"],
   },
 };
