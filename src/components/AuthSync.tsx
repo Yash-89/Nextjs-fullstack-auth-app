@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-const AUTH_ROUTES = ["/login", "/signup", "/verifyEmail", "/forgotPassword", "/resetPassword"];
+const AUTH_ROUTES = ["/login", "/signup", "/forgotPassword", "/resetPassword"];
 
 export default function AuthSync() {
   const router = useRouter();
@@ -12,7 +12,9 @@ export default function AuthSync() {
 
     const channel = new BroadcastChannel("auth");
     channel.onmessage = (event) => {
-      const isAuthRoute = AUTH_ROUTES.includes(window.location.pathname);
+      const path = window.location.pathname;
+      const isAuthRoute = AUTH_ROUTES.includes(path);
+      if (path === "/verifyEmail") return;
       if (event.data === "login" && isAuthRoute) {
         router.replace("/profile");
       }
