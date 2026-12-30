@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
         });
 
         if (!user)
-            return NextResponse.json({ message: "Invalid or expired token" }, { status: 400 });
+            return NextResponse.json({ error: "Invalid or expired token" }, { status: 400 });
 
         const hashedPassword = await bcryptjs.hash(password, 10);
         //update password and clear token fields
@@ -27,6 +27,6 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json({ message: "Password was reset successfully" }, { status: 200 });
     } catch (error: any) {
-        return NextResponse.json({ message: error.message }, { status: 500 });
+        return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }

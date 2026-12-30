@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
         });
 
         if(!user)
-            return NextResponse.json({ message: "Invalid or expired token" }, { status: 400 });
+            return NextResponse.json({ error: "Invalid or expired token" }, { status: 400 });
         console.log(user);
 
         user.isVerified = true;
@@ -29,6 +29,6 @@ export async function POST(req: NextRequest) {
             success: true,
         });
     } catch (error: any) {
-        return NextResponse.json({ message: error.message }, { status: 500 });
+        return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }
